@@ -13,6 +13,7 @@ A kit that only one game uses lives in that game.
 | [`nature-sounds`](kits/nature-sounds.md) | weather, water, birds, night and fire: 18 beds that repeat and 31 single sounds | new | [files](https://github.com/moenarch-games/kit-effects/releases/tag/nature-sounds) |
 | [`work-sounds`](kits/work-sounds.md) | footsteps on ten grounds, tools, doors and splashes | new | [files](https://github.com/moenarch-games/kit-effects/releases/tag/work-sounds) |
 | [`weather-effects`](kits/weather-effects.md) | rain, storm, snow, hail, fog, dust and leaves: 9 weathers as particle emitters, with their 8 sprites | new | [files](https://github.com/moenarch-games/kit-effects/releases/tag/weather-effects) |
+| [`fire-effects`](kits/fire-effects.md) | fire, smoke, blasts, dust, sparks and splashes: 17 effects as particle emitters, with their 10 sprites | new | [files](https://github.com/moenarch-games/kit-effects/releases/tag/fire-effects) |
 
 Each release holds the kit as one archive, with its checksum, its description and what it was built from (`lineage.json`). `<name>` is always the newest build; `<name>-v<N>` are the builds that stay, for a game to pin. How they are built: [`kits/`](kits/README.md).
 
