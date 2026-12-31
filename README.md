@@ -1,6 +1,6 @@
 # Effects kits
 
-Effects, sounds and icons that several games share.
+Effects, sounds and icons that several games share. **[Listen to the sounds](https://moenarch-games.github.io/kit-effects/).**
 
 A kit that only one game uses lives in that game.
 

@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sounds of the moenarch games</title>
+<meta name="description" content="Listen to the free sound kits of moenarch-games: wind, water, birds, thunder, footsteps, tools and fighting.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M2 6v4M5 3v10M8 5v6M11 1v14M14 6v4' stroke='%231f7a8c' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="style.css">
+<script type="module" src="app.js"></script>
+</head>
+<body>
+<header>
+  <h1>Sounds of the moenarch games</h1>
+  <p>Wind, water, birds, footsteps, tools and blades, free to use in your own game. Turn a few on and listen.</p>
+</header>
+<main>
+  <section aria-labelledby="place-title">
+    <h2 id="place-title">Make a place</h2>
+    <p>Start from one of these, then add and take away. Each strip is drawn from the sound itself.</p>
+    <div class="places" id="places"></div>
+    <div class="beds" id="beds"></div>
+  </section>
+  <section aria-labelledby="path-title">
+    <h2 id="path-title">Walk on it</h2>
+    <p>Pick the ground, then walk or run.</p>
+    <div class="path" id="path"></div>
+    <div class="gait" id="gait">
+      <button type="button" data-steps="1.8" aria-pressed="false">Walk</button>
+      <button type="button" data-steps="2.8" aria-pressed="false">Run</button>
+    </div>
+  </section>
+  <section aria-labelledby="all-title">
+    <h2 id="all-title">All sounds</h2>
+    <p>Most sounds have several takes, so that a game can vary them. Press a take to hear it, and press its name to put it on your list.</p>
+    <div class="find">
+      <label for="find">Find</label>
+      <input id="find" type="search" placeholder="door, thunder, snow" autocomplete="off">
+      <div class="kits" id="kits"></div>
+    </div>
+    <div id="all"></div>
+    <p id="nothing" hidden>No sound matches. Try a shorter word, or choose all kits.</p>
+  </section>
+</main>
+<footer>
+  <p>The sounds are part of <a href="https://github.com/moenarch-games/kit-effects">kit-effects</a>, where you can download them. All recordings are CC0; each kit's guide names who made them. The kits are under <a href="https://github.com/moenarch-games/kit-effects#licence">CC BY-SA 4.0 with an extra permission for games</a>.</p>
+  <p>Does something sound wrong? <a href="https://github.com/moenarch-games/kit-effects/issues/new">Tell us which</a>.</p>
+</footer>
+<div class="desk">
+  <label for="volume">Volume</label>
+  <input id="volume" type="range" min="0" max="100" value="80">
+  <button type="button" id="stop">Stop all</button>
+  <span class="list"><span id="status" role="status">Your list is empty</span><button type="button" id="copy" hidden>Copy list</button><button type="button" id="clear" hidden>Clear list</button></span>
+</div>
+</body>
+</html>
