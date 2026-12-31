@@ -9,6 +9,7 @@ A kit that only one game uses lives in that game.
 | Kit | What it is | Used by | Download |
 | --- | --- | --- | --- |
 | [`combat-sounds`](kits/combat-sounds.md) | 35 short sounds for swings, hits, blocks, arrows, coins, doors and buttons | arpg, mmorpg | [files](https://github.com/moenarch-games/kit-effects/releases/tag/combat-sounds) |
+| [`combat-effects`](kits/combat-effects.md) | hit sparks, block sparks, dust and a weapon trail as baked flipbooks with their burst presets | arpg (paused), render-engine's showcase | [files](https://github.com/moenarch-games/kit-effects/releases/tag/combat-effects) |
 | [`nature-sounds`](kits/nature-sounds.md) | weather, water, birds, night and fire: 18 beds that repeat and 31 single sounds | new | [files](https://github.com/moenarch-games/kit-effects/releases/tag/nature-sounds) |
 | [`work-sounds`](kits/work-sounds.md) | footsteps on ten grounds, tools, doors and splashes | new | [files](https://github.com/moenarch-games/kit-effects/releases/tag/work-sounds) |
 | [`weather-effects`](kits/weather-effects.md) | rain, storm, snow, hail, fog, dust and leaves: 9 weathers as particle emitters, with their 8 sprites | new | [files](https://github.com/moenarch-games/kit-effects/releases/tag/weather-effects) |
