@@ -2,15 +2,15 @@
 
 Effects, sounds and icons that several games share.
 
-These kits come from [asset-tooling](https://github.com/moritzbrantner/asset-tooling), where they are still built, and move here with their recipes. A kit that only one game uses lives in that game.
+A kit that only one game uses lives in that game.
 
-## Moving here
+## Kits
 
-These kits belong here but have not moved yet. Until then their downloads are in asset-tooling.
-
-| Kit | Used by | Guide | Download |
+| Kit | What it is | Used by | Download |
 | --- | --- | --- | --- |
-| `combat-sounds` | arpg, mmorpg | [guide](https://github.com/moritzbrantner/asset-tooling/blob/main/docs/combat-sounds.md) | [files](https://github.com/moritzbrantner/asset-tooling/releases/tag/combat-sounds) |
+| [`combat-sounds`](kits/combat-sounds.md) | 35 short sounds for swings, hits, blocks, arrows, coins, doors and buttons | arpg, mmorpg | [files](https://github.com/moenarch-games/kit-effects/releases/tag/combat-sounds) |
+
+Each release holds the kit as one archive, with its checksum, its description and what it was built from (`lineage.json`). `<name>` is always the newest build; `<name>-v<N>` are the builds that stay, for a game to pin. How they are built: [`kits/`](kits/README.md).
 
 ## Licence
 
@@ -18,7 +18,7 @@ The kits in this repository and its releases are under [CC BY-SA 4.0](LICENSE). 
 
 **Extra permission for games and other works:** you may use the kits, changed or not, inside a game, film or other work without putting that work under this licence. Your code, art and other content stay yours. Only the kit files, and your changed versions of them, stay under CC BY-SA 4.0.
 
-Parts made by others keep their own licences; a kit's guide names them. Kits listed under "Moving here" are not covered until they are here.
+Parts made by others keep their own licences; a kit's guide names them.
 
 ### Dedication
 
