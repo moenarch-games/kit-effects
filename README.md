@@ -9,6 +9,8 @@ A kit that only one game uses lives in that game.
 | Kit | What it is | Used by | Download |
 | --- | --- | --- | --- |
 | [`combat-sounds`](kits/combat-sounds.md) | 35 short sounds for swings, hits, blocks, arrows, coins, doors and buttons | arpg, mmorpg | [files](https://github.com/moenarch-games/kit-effects/releases/tag/combat-sounds) |
+| [`nature-sounds`](kits/nature-sounds.md) | weather, water, birds, night and fire: 18 beds that repeat and 31 single sounds | new | [files](https://github.com/moenarch-games/kit-effects/releases/tag/nature-sounds) |
+| [`work-sounds`](kits/work-sounds.md) | footsteps on ten grounds, tools, doors and splashes | new | [files](https://github.com/moenarch-games/kit-effects/releases/tag/work-sounds) |
 
 Each release holds the kit as one archive, with its checksum, its description and what it was built from (`lineage.json`). `<name>` is always the newest build; `<name>-v<N>` are the builds that stay, for a game to pin. How they are built: [`kits/`](kits/README.md).
 
