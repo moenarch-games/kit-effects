@@ -55,11 +55,11 @@ type Span = readonly [source: SoundSource, fromMs: number, toMs: number];
 /** Single sounds at a place, one of the `spans` each time. */
 function calls(kind: string, event: string, sound: string, spans: readonly Span[], cue: Partial<SoundCue> = {}): SoundCue {
   const clips = spans.map(([source, from, to], k): SoundClip => ({ id: `${kind}.${k + 1}`, layers: [{ source, regionMs: [from, to] }] }));
-  return { kind, event, sound, bus: "effects", spatial: true, priority: 20, maxVoices: 2, cooldownMs: 1000, pitchJitter: 0.04, gainDb: -12, durationMs: [200, 14_000], variants: "random", fades: { fadeInMs: 3, fadeOutMs: 60, cutFadeOutMs: 400 }, clips, ...cue };
+  return { kind, event, sound, bus: "effects", spatial: true, priority: 20, maxVoices: 2, cooldownMs: 1000, pitchJitter: 0.04, gainDb: -12, durationMs: [200, 14_000], variants: "random", fades: { fadeInMs: 8, fadeOutMs: 60, cutFadeOutMs: 400 }, clips, ...cue };
 }
 const { windTrees, windOpen, windStorm, windWinter, rainRoof, brook, river, waterfall, surf, lapping, crickets, birds, fireSmall, fireLarge, thunderLong, thunderRumble, thunderDistant, thunderDull, thunderClap, owl, hawk, raven, gulls, songbird, lark, ducks, pigeon, rooster } =
   Object.fromEntries(Object.entries(TAPES).map(([name, { source }]) => [name, source])) as Record<keyof typeof TAPES, SoundSource>;
-const thunder = { spatial: false, bus: "ambience" as const, priority: 40, maxVoices: 2, cooldownMs: 3000, pitchJitter: 0.05, fades: { fadeInMs: 0, fadeOutMs: 400, cutFadeOutMs: 3000 } };
+const thunder = { spatial: false, bus: "ambience" as const, priority: 40, maxVoices: 2, cooldownMs: 3000, pitchJitter: 0.05, fades: { fadeInMs: 8, fadeOutMs: 400, cutFadeOutMs: 3000 } };
 
 const cues: SoundCue[] = [
   bed("ambience.wind.trees", "in or beside a wood", "wind in leaves", windTrees, 36, 22, -16),
@@ -81,7 +81,7 @@ const cues: SoundCue[] = [
   bed("ambience.campfire", "beside a camp fire, hearth or torch", "a small fire that crackles", fireSmall, 3, 23, -18),
   bed("ambience.fire", "something large burns", "a big fire", fireLarge, 10, 24, -16),
   calls("weather.thunder.near", "lightning close by", "a clap that rolls away", [[thunderLong, 0, 14_000], [thunderDull, 0, 10_000]], { ...thunder, gainDb: -6 }),
-  calls("weather.thunder.far", "lightning far off", "a long roll", [[thunderClap, 0, 10_000], [thunderDistant, 0, 11_500], [thunderRumble, 1_000, 12_500]], { ...thunder, gainDb: -13 }),
+  calls("weather.thunder.far", "lightning far off", "a long roll", [[thunderClap, 0, 10_000], [thunderDistant, 0, 11_500], [thunderRumble, 1_000, 12_500]], { ...thunder, gainDb: -13, fades: { ...thunder.fades, fadeInMs: 500 } }),
   calls("animal.owl", "at night, now and then", "a great horned owl", [[owl, 2_400, 5_300], [owl, 5_800, 9_000]], { gainDb: -17 }),
   calls("animal.raven", "ruins, gallows, winter", "a raven", [[raven, 18_000, 18_900], [raven, 32_650, 33_000], [raven, 39_300, 40_500], [raven, 41_600, 42_000]], { gainDb: -10 }),
   calls("animal.hawk", "cliffs and open country", "the long cry of a hawk", [[hawk, 2_300, 5_000], [hawk, 7_300, 10_000], [hawk, 11_700, 14_300]], { gainDb: -15 }),
