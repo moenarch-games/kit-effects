@@ -1,0 +1,90 @@
+/* A field recordist's desk under an overcast sky: the sounds draw themselves, and their colour says what they are. */
+@font-face { font-family: "Familjen Grotesk"; src: url("fonts/familjen-grotesk.woff2") format("woff2"); font-weight: 400 700; font-display: swap; }
+@font-face { font-family: "Atkinson Hyperlegible Next"; src: url("fonts/atkinson-hyperlegible-next.woff2") format("woff2"); font-weight: 200 800; font-display: swap; }
+:root {
+  --cloud: #e4ebee; --sheet: #f7f9fa; --ink: #17292f; --soft: #4c6168; --line: #c3d0d5;
+  --sky: #54768f; --water: #1b7385; --leaf: #4a7424; --fire: #b84a14; --earth: #85572f; --iron: #595d7a;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --cloud: #15282d; --sheet: #1e363c; --ink: #e8f0f1; --soft: #a5bbc0; --line: #35525a;
+    --sky: #9dbdd6; --water: #5fc0d2; --leaf: #a2cc72; --fire: #f39a62; --earth: #d9a877; --iron: #b4b8dc;
+    color-scheme: dark;
+  }
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--cloud); color: var(--ink); font: 1.0625rem/1.55 "Atkinson Hyperlegible Next", system-ui, sans-serif; padding-bottom: 6rem; }
+header, main, footer { max-width: 70rem; margin: 0 auto; padding: 0 1.25rem; }
+header { padding-top: 3.5rem; }
+h1, h2 { font-family: "Familjen Grotesk", system-ui, sans-serif; font-weight: 700; text-wrap: balance; margin: 0; letter-spacing: -0.015em; }
+h1 { font-size: clamp(2.2rem, 6vw, 3.75rem); line-height: 1.05; }
+h2 { font-size: 1.75rem; line-height: 1.2; }
+p { margin: 0.5rem 0 0; max-width: 62ch; }
+header p { font-size: 1.25rem; margin-top: 0.9rem; }
+main { display: grid; gap: 4rem; margin-top: 3rem; }
+section > p { color: var(--soft); }
+a { color: var(--water); }
+button, input { font: inherit; color: inherit; }
+button { cursor: pointer; background: none; border: 0; padding: 0; }
+:focus-visible { outline: 3px solid var(--ink); outline-offset: 2px; }
+[hidden] { display: none !important; }
+
+.sky { --hue: var(--sky); } .water { --hue: var(--water); } .leaf { --hue: var(--leaf); } .fire { --hue: var(--fire); } .earth { --hue: var(--earth); } .iron { --hue: var(--iron); }
+
+.places, .gait, .kits { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+.places { margin: 1.25rem 0; }
+.places button, .gait button, .kits button, .desk button { background: var(--sheet); border: 1px solid var(--line); border-radius: 2rem; padding: 0.45rem 1.1rem; min-height: 2.75rem; }
+.places button:hover, .gait button:hover, .kits button:hover, .desk button:hover { border-color: var(--ink); }
+[aria-pressed="true"]:is(.places *, .gait *, .kits *) { background: var(--ink); border-color: var(--ink); color: var(--cloud); }
+
+/* The beds: strips of sound that fill with their colour while they play. */
+.beds { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 20rem), 1fr)); column-gap: 1.75rem; }
+.bed { position: relative; border-bottom: 1px solid var(--line); }
+.bed > button { display: grid; width: 100%; text-align: left; padding: 0.6rem 0; }
+.bed .name { padding-right: 6.5rem; }
+.bed .wave { height: 2.25rem; }
+.bed input { position: absolute; top: 0.85rem; right: 0; width: 6rem; margin: 0; accent-color: var(--hue); visibility: hidden; }
+.bed:has(> button[aria-pressed="true"]) input { visibility: visible; }
+.bed > button[aria-pressed="true"] .name { font-weight: 700; }
+
+.wave { position: relative; display: block; color: var(--hue); }
+.wave svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+.wave path { stroke: currentColor; stroke-width: 5.5; fill: none; }
+.wave svg:first-child { opacity: 0.38; }
+.wave svg:last-child { clip-path: inset(0 calc(100% - var(--at, 0%)) 0 0); }
+button:hover > .wave svg:first-child { opacity: 0.65; }
+
+/* The path: ten grounds in a row, with the prints of whoever walks there. */
+.path { display: grid; grid-template-columns: repeat(10, 1fr); margin: 1.25rem 0 1rem; }
+.ground { height: 7.5rem; background: var(--tone); color: var(--on); display: grid; grid-template-rows: 1fr auto; justify-items: center; padding: 0.75rem 0.25rem 0.6rem; }
+.ground:first-child { border-radius: 0.75rem 0 0 0.75rem; } .ground:last-child { border-radius: 0 0.75rem 0.75rem 0; }
+.ground[aria-pressed="true"] { box-shadow: inset 0 -0.4rem 0 var(--on); font-weight: 700; }
+.prints { display: grid; grid-template-columns: repeat(2, 0.55rem); gap: 0.2rem 0.45rem; align-content: end; padding-bottom: 0.5rem; }
+.prints i { height: 0.95rem; border-radius: 50% 50% 45% 45%; background: currentColor; opacity: 0; transition: opacity 0.6s; }
+.prints i.now { opacity: 0.85; transition: none; }
+
+.find { display: flex; flex-wrap: wrap; align-items: center; gap: 0.6rem 0.8rem; margin: 1.25rem 0 0.75rem; }
+.find input { background: var(--sheet); border: 1px solid var(--line); border-radius: 0.5rem; padding: 0.45rem 0.8rem; min-height: 2.75rem; width: 16rem; max-width: 100%; }
+.cue { display: grid; grid-template-columns: minmax(0, 17rem) minmax(0, 1fr); gap: 0.5rem 1.75rem; padding: 0.9rem 0; border-bottom: 1px solid var(--line); }
+.name { font-size: 1.0625rem; }
+.when { color: var(--soft); font-size: 0.9375rem; line-height: 1.4; }
+.takes { display: flex; flex-wrap: wrap; gap: 0.6rem 1rem; align-items: start; }
+.take { display: grid; gap: 0.1rem; }
+.take .play { width: 7.5rem; padding: 0.3rem 0; }
+.take .wave { height: 2rem; }
+.take .keep { font-size: 0.875rem; color: var(--soft); text-align: left; padding: 0.2rem 0; text-decoration: underline; text-decoration-color: transparent; text-underline-offset: 0.2em; }
+.take .keep:hover { text-decoration-color: currentColor; }
+.take .keep[aria-pressed="true"] { color: var(--ink); font-weight: 700; text-decoration-color: currentColor; }
+
+footer { margin-top: 4rem; color: var(--soft); }
+.desk { position: fixed; inset: auto 0 0; background: var(--sheet); border-top: 1px solid var(--line); display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 0.5rem 1rem; padding: 0.6rem 1.25rem; }
+.desk input { accent-color: var(--ink); width: 9rem; }
+.list { display: flex; align-items: center; gap: 0.75rem; }
+
+@media (max-width: 45rem) {
+  .path { grid-template-columns: repeat(5, 1fr); row-gap: 0.4rem; } .ground { border-radius: 0 !important; height: 6.5rem; font-size: 0.9375rem; }
+  .cue { grid-template-columns: 1fr; }
+  body { padding-bottom: 9rem; }
+}
+@media (prefers-reduced-motion: reduce) { .prints i { transition: none; } }

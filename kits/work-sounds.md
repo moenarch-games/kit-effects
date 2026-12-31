@@ -2,6 +2,8 @@
 
 Footsteps on ten kinds of ground, tools, doors and splashes for any game with people in it: 80 clips for 22 cues.
 
+[Listen to them](https://moenarch-games.github.io/kit-effects/).
+
 ## Using it
 
 The kit is made for [game-audio](https://github.com/moritzbrantner/game-audio). Take one of the two forms:

@@ -2,6 +2,8 @@
 
 Weather, water, birds, night and fire for any game that is played outdoors: 18 beds that repeat without a seam, and 31 single sounds of thunder and animals.
 
+[Listen to them](https://moenarch-games.github.io/kit-effects/).
+
 ## Using it
 
 The kit is made for [game-audio](https://github.com/moritzbrantner/game-audio). Take one of the two forms:
