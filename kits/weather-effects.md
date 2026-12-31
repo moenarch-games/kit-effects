@@ -2,6 +2,8 @@
 
 Rain, storm, snow, hail, fog, dust and leaves for any game that is played outdoors: nine weathers, made of eight sprites and the emitters that draw them.
 
+![All nine weathers: light rain, heavy rain and storm; light snow, snowstorm and hail; fog, dust and leaves](weather-effects.jpg)
+
 ## Using it
 
 The kit is made for [render-engine](https://github.com/moritzbrantner/render-engine)'s particles. Take one of the two forms:
@@ -48,7 +50,7 @@ A weather is a list of `layers`, and `anchor` says where each belongs:
 - [`weather-emitters.ts`](weather-emitters.ts) holds the weathers. A new one is an entry in `WEATHERS`, made with the same few functions.
 - [`weather-sprites.ts`](weather-sprites.ts) paints the sprites. They are white, and the emitters colour them.
 
-`bun kits/weather-effects.ts` builds the kit; it needs neither Blender nor FFmpeg. Then look at it among trees, in render-engine's web renderer: `node kits/review/weather.mjs [--clip] [weather…]`.
+`bun kits/weather-effects.ts` builds the kit; it needs neither Blender nor FFmpeg. Then look at it among trees, in render-engine's web renderer: `node kits/review/weather.mjs [--clip] [--view eye] [weather…]`. `--software` draws on the CPU when the GPU is busy.
 
 ## Not in it
 

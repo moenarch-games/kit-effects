@@ -1,5 +1,6 @@
 // Shows the built weather effects in render-engine's web renderer, among trees: a picture of each weather, or a clip.
 //   bun kits/weather-effects.ts && heavy --gpu node kits/review/weather.mjs [--clip] [--view game|eye] [weather...]
+// `--software` draws on the CPU, slowly, for a machine whose GPU is busy or missing.
 // It needs a checkout of render-engine beside this repository with `bun install` done, and `gh` and FFmpeg. It writes to
 // target/review/weather.
 import { execFileSync, spawnSync } from "node:child_process";
@@ -11,7 +12,7 @@ import path from "node:path";
 
 const repository = path.resolve(import.meta.dirname, "../.."), engine = path.resolve(repository, "../render-engine");
 const { chromium } = createRequire(path.join(engine, "package.json"))("playwright");
-const args = process.argv.slice(2), clip = args.includes("--clip");
+const args = process.argv.slice(2), clip = args.includes("--clip"), software = args.includes("--software");
 const view = args.includes("--view") ? args[args.indexOf("--view") + 1] : "game";
 const wanted = args.filter((arg, k) => !arg.startsWith("--") && args[k - 1] !== "--view");
 const out = path.join(repository, "target/review/weather"), scenery = path.join(repository, "target/review/scenery");
@@ -38,7 +39,7 @@ const server = createServer(async (request, response) => {
   } catch { response.writeHead(404).end(); }
 });
 await new Promise((ready) => server.listen(0, "127.0.0.1", ready));
-const browser = await chromium.launch({ args: ["--enable-gpu", "--ignore-gpu-blocklist", "--use-angle=vulkan", "--enable-features=Vulkan", "--use-vulkan=native"] });
+const browser = await chromium.launch({ args: ["--enable-gpu", "--ignore-gpu-blocklist", "--use-angle=vulkan", "--enable-features=Vulkan", "--use-vulkan=native"], env: { ...process.env, ...(software ? { VK_ICD_FILENAMES: "/usr/share/vulkan/icd.d/lvp_icd.json" } : {}) } });
 try {
   const page = await browser.newPage();
   page.on("console", (message) => { if (message.type() === "error") console.error(message.text()); });

@@ -9,7 +9,7 @@ import { DEFAULT_SUN_SHADOWS, FogFalloff, Lighting, LitMaterial, ParticleEmitter
 
 const WIDTH = 1280, HEIGHT = 720, DT = 1 / 60;
 /** mmorpg's shoulder camera, 12 m behind at 0.42 rad, and the eyes of somebody who stands there. */
-const VIEWS = { game: { eye: [0, 6.4, 11], target: [0, 1.5, 0] }, eye: { eye: [0, 1.7, 8], target: [0, 2.2, 0] } };
+const VIEWS = { game: { eye: [0, 6.4, 11], target: [0, 1.5, 0] }, eye: { eye: [0, 1.7, 8], target: [0, 3.4, 0] } };
 /** cd/m² of the sky by day. */
 const DAYLIGHT = 5000;
 
@@ -75,7 +75,7 @@ const light = (keys, t) => {
 /** One step of 1/60 s. Lightning strikes 0.1 s into a clip and again after 1.6 s. */
 function step() {
   const strikes = running.filter(({ anchor }) => anchor === "strike"), at = [0.1, 1.6];
-  at.forEach((second, k) => { if (time < second && time + DT >= second) strikes[k].emitter.burst(1, new Matrix4().makeTranslation(...[[-70, 0, -330], [120, 0, -480]][k])); });
+  at.forEach((second, k) => { if (strikes[k] && time < second && time + DT >= second) strikes[k].emitter.burst(1, new Matrix4().makeTranslation(...[[-70, 0, -330], [120, 0, -480]][k])); });
   for (const { emitter } of running) emitter.step(DT);
   time += DT;
   lighting.ambient.brightness = calm + (weather.strikes ? DAYLIGHT * Math.max(...at.map((second) => light(weather.strikes.light, time - second))) : 0);

@@ -65,7 +65,7 @@ function painted(name: string, description: string, layout: ReturnType<typeof gr
 
 /** A falling drop, smeared along u, the way it flies. */
 const drop = () => painted("drop", "a falling drop, smeared along the way it flies", grid(128, 16), (x, y) =>
-  [1, smoothstep(-1, 0.5, x) * (1 - smoothstep(0.8, 1, x)) * Math.exp(-((y / 0.42) ** 2))]);
+  [1, smoothstep(-1, 0.5, x) * (1 - smoothstep(0.8, 1, x)) * Math.exp(-((y / 0.6) ** 2))]);
 
 /** Where the ground lies in the cell of a splash. */
 const SPLASH_GROUND = -0.6;
@@ -168,8 +168,8 @@ function bolt(name: string, seed: number): WeatherSprite {
   const pixels = atlas(layout, (frame, px, py) => {
     const at = py * width + px, { main: whole, branches } = STROKE[frame]!;
     const hot = Math.max(core[0]![at]! * whole, core[1]![at]! * branches), halo = Math.max(glow[0]![at]! * whole, glow[1]![at]! * branches);
-    // It comes out of the cloud, and its glow ends before the edge of the cell.
-    const edge = smoothstep(0, 0.1, py / height) * smoothstep(0, 14, Math.min(px, width - 1 - px));
+    // It comes out of the cloud, and its glow ends before the edge of the cell and at the ground.
+    const edge = smoothstep(0, 0.1, py / height) * smoothstep(0, 22, height - 1 - py) * smoothstep(0, 14, Math.min(px, width - 1 - px));
     const white = clamp01(hot * 1.4);
     return [mix(0.6, 1, white), mix(0.68, 1, white), 1, Math.max(hot, halo) * edge];
   });
